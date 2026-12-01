@@ -1,42 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 184" width="960" height="184" role="img" aria-label="Valeria Labs — Reverse engineering tooling, deobfuscation, and software protection">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="184" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#070a12"/>
-      <stop offset="0.55" stop-color="#0d1322"/>
-      <stop offset="1" stop-color="#070910"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#111215"/>
+      <stop offset="1" stop-color="#08090a"/>
     </linearGradient>
-    <radialGradient id="glow" cx="136" cy="92" r="220" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#7c3aed" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="vl" x1="68" y1="68" x2="92" y2="118" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#c4b5fd"/>
-      <stop offset="1" stop-color="#7c3aed"/>
+    <linearGradient id="mark-bg" x1="52" y1="52" x2="52" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#17191d"/>
+      <stop offset="1" stop-color="#0e0f12"/>
     </linearGradient>
-    <linearGradient id="vr" x1="116" y1="68" x2="92" y2="118" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#38bdf8"/>
-      <stop offset="1" stop-color="#5b21b6"/>
-    </linearGradient>
-    <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse">
-      <path d="M 46 0 L 0 0 0 46" fill="none" stroke="#1b2436" stroke-width="1" stroke-opacity="0.45"/>
-    </pattern>
   </defs>
 
   <rect width="960" height="184" rx="14" fill="url(#bg)"/>
-  <rect width="960" height="184" rx="14" fill="url(#grid)"/>
-  <rect width="960" height="184" rx="14" fill="url(#glow)"/>
-  <rect x="0.75" y="0.75" width="958.5" height="182.5" rx="13.25" fill="none" stroke="#232f46" stroke-width="1.5"/>
+  <rect x="0.5" y="0.5" width="959" height="183" rx="13.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
 
-  <!-- Centered 80x80 Faceted Mark (x: 52..132, y: 52..132, center: 92, 92) -->
-  <g>
-    <rect x="52" y="52" width="80" height="80" rx="16" fill="#0b101c" stroke="#28354f" stroke-width="1.5"/>
-    <polygon points="70,71 83,71 92,97 92,115" fill="url(#vl)"/>
-    <polygon points="114,71 101,71 92,97 92,115" fill="url(#vr)"/>
-    <polygon points="83,71 101,71 92,89" fill="#ede9fe" fill-opacity="0.9"/>
-    <path d="M70 71L92 115L114 71M83 71L92 97L101 71" stroke="#f5f3ff" stroke-opacity="0.45" stroke-width="1.1" stroke-linejoin="round" fill="none"/>
-  </g>
+  <!-- Monochrome Precision Mark (x: 52..128, y: 54..130, center: 90, 92) -->
+  <rect x="52" y="54" width="76" height="76" rx="16" fill="url(#mark-bg)" stroke="#ffffff" stroke-opacity="0.1"/>
+  <path d="M71 74H80.4L90 97.2L99.6 74H109L93.8 111H86.2L71 74Z" fill="#f7f8f8"/>
+  <path d="M84.2 74H95.8L90 88.2L84.2 74Z" fill="#f7f8f8" fill-opacity="0.36"/>
 
-  <!-- Vertically Centered Wordmark & Tagline (optical span y: 66..118, center: 92) -->
-  <text x="160" y="87" fill="#f3f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="29" font-weight="700" letter-spacing="-0.5">Valeria Labs</text>
-  <text x="160" y="116" fill="#8a99b5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400">Reverse engineering tooling, deobfuscation, and native software protection.</text>
+  <!-- Wordmark & Tagline -->
+  <text x="154" y="87" fill="#f7f8f8" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="28" font-weight="600" letter-spacing="-0.8">Valeria Labs</text>
+  <text x="154" y="115" fill="#8a8f98" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400">Reverse engineering tooling, static deobfuscation, and native software protection.</text>
 </svg>
