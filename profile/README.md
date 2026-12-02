@@ -21,4 +21,4 @@
 
 These libraries form part of the foundation for **Amethyst** — our commercial reverse engineering workbench, incremental decompiler, devirtualization SDK, and binary protection suite.
 
-**[valeria.re](https://valeria.re)** · **[horse@valeria.re](mailto:horse@valeria.re)**
+**[valeria.re](https://valeria.re)** · **[inquiry@valeria.re](mailto:inquiry@valeria.re)**
