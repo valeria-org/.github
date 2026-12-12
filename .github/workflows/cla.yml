@@ -14,8 +14,7 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
-  issues: write
+  pull-requests: write
   statuses: write
 
 # Serialize comment updates and re-read the current PR head in each run.
