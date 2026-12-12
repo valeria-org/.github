@@ -1,0 +1,5 @@
+name: Valeria contributor licence
+description: Check the recorded assent and written verification for a public pull request
+runs:
+  using: node24
+  main: index.js
