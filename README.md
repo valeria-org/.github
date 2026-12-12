@@ -24,3 +24,7 @@ The read-only [request workflow](.github/workflows/cla-request.yml) signals the 
 For a new public `valeria-org` repository, copy both workflows and the [template](cla/PULL_REQUEST_TEMPLATE.md), retaining project-specific instructions. The sample lives outside GitHub’s default template locations because the organisation-wide fallback would also appear in private repositories. The public .github repository uses this guide and the bot prompt directly. Run the verifier on its default branch and check a pull request. Require the status `cla/valeria-research-institute` from GitHub Actions on the default branch. Keep the organisation owner bypass for direct maintenance. Check the ruleset and verify a new PR head before relying on enforcement.
 
 When changing the action, test and publish the reviewed revision here first. Update the full commit pins in each caller and keep the terms link aligned with the applicable agreement. Workflows intentionally run only in public `valeria-org` repositories.
+
+## Software licence
+
+The GitHub action and its documentation are available under the [MIT Licence](LICENSE). The [contributor agreement](CLA.md) governs incoming contributions.
