@@ -37,7 +37,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Check contributor licence
-        uses: valeria-org/.github/cla@464e2dd4a56d4b18e1152f6363aeb16cd93ad9ca
+        uses: valeria-org/.github/cla@b00fded7cdaba331419d77508f07e9ba26d48244
         env:
           GH_TOKEN: ${{ github.token }}
           AGREEMENT_REF: 464e2dd4a56d4b18e1152f6363aeb16cd93ad9ca
