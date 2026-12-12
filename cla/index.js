@@ -19,6 +19,7 @@ function client(repo, token) {
           headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
           body: body && JSON.stringify(body),
         });
+        if (response.status === 404 && path.startsWith('collaborators/')) return { permission: 'none' };
         if (!response.ok) throw Error(method + ' ' + path + ' returned HTTP ' + response.status);
         const result = await response.json();
         if (result.errors?.length) throw Error('GitHub could not return complete pull request data');
@@ -83,9 +84,16 @@ async function contributors(api, repo, pr) {
     }
     after = commits.pageInfo.endCursor;
   }
-  // Association is supplied by GitHub for the opener only. Write access alone is insufficient.
-  if (['MEMBER', 'OWNER'].includes(pr.author_association)) users.delete(pr.user?.id);
+  // The token may see CONTRIBUTOR for an owner with private membership.
+  // Only the opener's own work is covered. Ordinary collaborators still sign.
+  if (users.has(pr.user?.id) && (['MEMBER', 'OWNER'].includes(pr.author_association) ||
+      await isAdministrator(api, pr.user.login))) users.delete(pr.user.id);
   return { users, unlinked };
+}
+
+async function isAdministrator(api, login) {
+  const { permission } = await api('collaborators/' + encodeURIComponent(login) + '/permission');
+  return permission === 'admin';
 }
 
 async function evaluate(api, sha, { users, unlinked }, comments) {
@@ -102,8 +110,7 @@ async function evaluate(api, sha, { users, unlinked }, comments) {
     for (const c of valid) {
       if (c.body?.trim() !== confirmation(sha) || users.has(c.user.id)) continue;
       if ([...receipts.values()].some(signature => c.id <= signature.id)) continue;
-      const permission = await api('collaborators/' + encodeURIComponent(c.user.login) + '/permission');
-      if (permission.permission === 'admin') {
+      if (await isAdministrator(api, c.user.login)) {
         approval = c;
         break;
       }

@@ -18,7 +18,7 @@ const comment = (id, user, body) => ({
 const sign = comment(10, alice, statement(sha));
 const confirm = comment(20, admin, confirmation(sha));
 const permission = async path => ({
-  permission: path === 'collaborators/bob/permission' ? 'write' : 'admin',
+  permission: path === 'collaborators/admin/permission' ? 'admin' : 'write',
 });
 const evaluateAlice = comments => evaluate(permission, sha,
   { users: new Map([[alice.id, alice.login]]), unlinked: false }, comments);
@@ -135,6 +135,19 @@ test('a shared head receives a single combined status across all open PRs', asyn
   const f = fixture({ pulls: [pr, { ...pr, number: 8 }], comments: { 7: [sign, confirm] } });
   await f.trigger('created');
   assert.deepEqual(f.states, ['pending', 'failure']);
+});
+
+test('a private admin opener cannot exempt a different author or a regular collaborator', async () => {
+  const pulls = [{ ...pr, user: admin }];
+  const own = fixture({ pulls, authors: [admin] });
+  await own.trigger();
+  assert.deepEqual(own.states, ['pending', 'success']);
+  const joint = fixture({ pulls, authors: [admin, bob] });
+  await joint.trigger();
+  assert.match(joint.writes[0].body, /Waiting for `bob`/);
+  const outside = fixture({ pulls: [{ ...pr, author_association: 'COLLABORATOR' }] });
+  await outside.trigger();
+  assert.deepEqual(outside.states, ['pending', 'failure']);
 });
 
 test('ignore stale events and fail closed if the head changes during verification', async () => {
