@@ -1,27 +1,29 @@
 # Public contributions to Valeria Research Institute
 
-[Read the exclusive contributor licence v2.0](https://github.com/valeria-org/.github/blob/464e2dd4a56d4b18e1152f6363aeb16cd93ad9ca/CLA.md) before submitting work. Authors keep copyright and grant exclusive worldwide rights for the full term of copyright, including commercial use and relicensing. Rights already granted under published licences remain in place. The Institute’s registration is pending.
+[Read the exclusive contributor licence v3.0](https://github.com/valeria-org/.github/blob/5aaf10f9e70461e5d678f9f4024314bf317696ea/CLA.md). You retain copyright and grant exclusive worldwide rights for the full copyright term, including commercial use and relicensing. Rights already granted under published licences remain in place. The Institute’s registration is pending.
 
 ## Contributing
 
-1. Open a pull request. The bot checks the opener and the authors and co-authors of the commits. Each external contributor who agrees posts the exact statement from the bot as a separate comment. Use a new comment after each change of the head commit.
-2. Contact [inquiry@valeria.re](mailto:inquiry@valeria.re) privately to confirm the recipient, authority, prior licences and any signed documents required. Keep personal details and paperwork out of public comments.
-3. A repository administrator records verification after the last acceptance. The **cla/valeria-research-institute** status shows whether this step is complete. A passing check records the review process. It cannot determine the legal effect of an agreement.
+1. Open a pull request. The bot lists the contributors who need to accept.
+2. Read the linked terms. If you agree and have authority to grant the rights, copy the bot’s exact statement into a new comment on that pull request. Each contributor uses their own GitHub account. The comment and receipt are public. Do not include personal details or attachments.
 
-Post `/cla-recheck` to refresh a missing prompt. This also works on a conflicted pull request or when the fork workflow is awaiting approval. A maintainer can run **Actions → CLA → Run workflow** on the default branch. Manual runs update statuses quietly unless the bot already has a comment.
+The bot saves a receipt, links it in the prompt and updates **cla/valeria-research-institute** automatically. A new head commit needs fresh acceptance. If a prompt is missing, comment `/cla-recheck`. This also works for a conflicted pull request or when the fork workflow is awaiting approval.
 
-## Administrator checklist
+## What the check covers
 
-- Confirm the exact pull request and full head commit, all authors, the rights each controls and the agreement revision. GitHub-identified members, owners and repository administrators opening their own PR are treated as internal for their own work. External collaborators follow the normal acceptance process even if they can push. Unlinked authors and incomplete author lists require private written verification. Check upstream obligations before incorporating third-party work.
-- Confirm the recipient's identity, capacity and authority while registration is pending. Obtain written confirmation by the parties and any required separate signatures. Keep the signed evidence, account identifiers, timestamps, acceptance links, commit and version of the terms in the Institute's private records. Do not rely solely on editable GitHub comments.
-- After every acceptance and all private checks, an administrator separate from the required signers posts `/cla-confirm v2.0 <commit>` as a new comment with the exact current 40-character commit ID. That comment confirms completion of the checklist. Never post it for missing evidence.
-- Once registration is complete, review the counterparty information, terms and templates. Publish material changes as a new version and request fresh assent. Existing acceptances retain their original scope.
+The bot checks the opener, commit authors and co-authors. GitHub-identified members, owners and repository administrators opening their own PR are treated as internal for their own work. Other contributors still accept individually. If GitHub cannot link an author, correct the attribution and push again. Incomplete author lists block the check.
+
+A passing check records assent for the current revision. It cannot verify legal identity, capacity or employer permission. Review rights in third-party material before merging and resolve any doubt about authority or legal formalities before relying on the grant. If the recipient or substantive terms change, publish a new agreement and request fresh acceptance. [Earlier terms](https://github.com/valeria-org/.github/blob/464e2dd4a56d4b18e1152f6363aeb16cd93ad9ca/CLA.md) retain their original scope.
+
+## Looking up receipts
+
+Every public repository keeps its own versioned JSON records on the separate `cla-signatures` branch. Browse `v3.0/<PR number>/<head commit>/<account ID>-<comment ID>.json` or follow the receipt link in the bot’s comment. The receipt includes the exact statement, numeric identifiers, timestamp and a permanent link to the applicable terms. The bot verifies the stored bytes before reporting success. It never uses an archived receipt alone to pass a check. Editing or deleting a comment can invalidate the live check while leaving the receipt in Git history.
 
 ## Maintaining the check
 
-The read-only [request workflow](.github/workflows/cla-request.yml) signals the [verifier](.github/workflows/cla.yml) on the default branch. The verifier uses the [pinned JavaScript action](cla/index.js) and GitHub's built-in token. It reads PR metadata from GitHub without running contributor code or downloading artifacts. No external service or personal token is required. Run `node --test cla/index.test.js` with Node 24 to exercise the decision logic.
+The [request workflow](.github/workflows/cla-request.yml) signals the [verifier](.github/workflows/cla.yml) on the default branch. The verifier uses the [pinned JavaScript action](cla/index.js) and GitHub's built-in token. It reads pull request metadata without checking out contributor code or downloading artifacts. The verifier uses `contents: write` to initialize the separate receipt branch and create receipts. Keep that permission confined to the trusted verifier. Run `node --test cla/*.test.js` with Node 24 to test the action locally.
 
-For a new public `valeria-org` repository, copy both workflows and the [template](cla/PULL_REQUEST_TEMPLATE.md), retaining project-specific instructions. The sample lives outside GitHub’s default template locations because the organisation-wide fallback would also appear in private repositories. The public .github repository uses this guide and the bot prompt directly. Run the verifier on its default branch and check a pull request. Require the status `cla/valeria-research-institute` from GitHub Actions on the default branch. Keep the organisation owner bypass for direct maintenance. Check the ruleset and verify a new PR head before relying on enforcement.
+For a new public `valeria-org` repository, copy both workflows and the [template](cla/PULL_REQUEST_TEMPLATE.md), retaining project-specific instructions. The sample lives outside GitHub’s default template locations to avoid inheritance by private repositories. Run **Actions → CLA → Run workflow** on the default branch to initialize the receipt branch and recheck open pull requests. A manual run updates existing prompts quietly. Require the status `cla/valeria-research-institute` from GitHub Actions on the default branch. Protect `cla-signatures` against deletion and force pushes.
 
 When changing the action, test and publish the reviewed revision here first. Update the full commit pins in each caller and keep the terms link aligned with the applicable agreement. Workflows intentionally run only in public `valeria-org` repositories.
 
