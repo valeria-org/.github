@@ -1,14 +1,14 @@
 # Valeria Research Institute Exclusive Contributor Licence
 
-**Version 2.0 · Public repositories of [valeria-org](https://github.com/valeria-org)**
+**Version 3.0 · Public repositories of [valeria-org](https://github.com/valeria-org)**
 
 You keep copyright. You give Valeria Research Institute the exclusive right to use and license your original contribution worldwide for the full copyright term. This includes open-source and proprietary products. You may still use publicly released copies on their published terms. Read the restrictions in section 3 before agreeing.
 
-**Registration pending.** Valeria Research Institute operates `valeria-org` and is in formation. Its company registration is pending. The parties must confirm the legal identity and authority of the recipient in writing before relying on this licence. A GitHub comment records your assent. It cannot establish the recipient’s legal capacity. Contact [inquiry@valeria.re](mailto:inquiry@valeria.re) privately about identity, prior licences, employer approval or any required signatures. Keep personal details and signed documents out of public comments.
+**Registration pending.** Valeria Research Institute, operator of `valeria-org`, is in formation. A GitHub acceptance records your agreement to these terms. It cannot establish the Institute’s legal capacity or substitute a different recipient.
 
 ## 1. Parties and scope
 
-“You” means the copyright holder or an authorised representative acting for that holder. “Institute” means Valeria Research Institute, operator of `valeria-org`, as identified in the written record for this contribution. No other entity is automatically substituted. A change to the recipient or substantive terms requires fresh agreement.
+“You” means the copyright holder or an authorised representative acting for that holder. “Institute” means Valeria Research Institute, operator of `valeria-org`, as named in this agreement. No other entity is automatically substituted. A change to the recipient or substantive terms requires fresh agreement.
 
 “Contribution” means only your original code, documentation, tests, designs or other material in the identified public pull request at the commit you accept. It excludes upstream and third-party material, other people's work, and pre-existing material you identify separately. It does not cover unrelated work, general skills, ideas or earlier submissions. Each contributor agrees only for rights they control.
 
@@ -30,17 +30,18 @@ You consent to editing, integration, translation, publication and customary attr
 
 You grant the Institute and recipients of the Contribution a non-exclusive, worldwide, royalty-free patent licence to make, have made, use, offer for sale, sell, import and otherwise transfer it. This covers only claims you can license that are necessarily infringed by the Contribution alone or in combination with the project as submitted. This patent licence ends for a recipient that initiates patent litigation alleging infringement by the Contribution or that combination.
 
-You confirm that you have authority to make these grants, including any employer or client permission, and have identified all third-party material and its terms. Contact the maintainers before signing if a right is held jointly or someone else must sign. You provide the Contribution as is, without any duty to support it or warranty beyond these statements or what law requires.
+You confirm that you have authority to make these grants, including any employer or client permission, and have identified all third-party material and its terms. If you lack authority or need someone else’s consent, do not accept until you have it. You provide the Contribution as is, without any duty to support it or warranty beyond these statements or what law requires.
 
-## 5. Acceptance and verification
+## 5. Electronic acceptance
 
-1. Read the version linked by the bot. Identify your work and any prior licences. Each contributor must act from their own GitHub account or arrange documented verification with a maintainer if their attribution cannot be linked.
-2. Post the exact statement supplied by the bot in a new, standalone comment on the pull request. Replace the placeholder below with the full 40-character commit ID.
+The Institute offers these terms for the contribution identified by the bot. Read the linked version, including the restrictions in section 3. If you agree and can make these grants, post the statement shown by the bot in a new comment on that pull request from your own GitHub account. The bot fills in the full commit ID.
 
-   ```text
-   I accept the Valeria Research Institute Exclusive Contributor Licence v2.0 for my contributions at <commit>.
-   ```
+```text
+I have read and accept the Valeria Research Institute Exclusive Contributor Licence v3.0 for my contributions at <commit>.
+```
 
-3. Confirm the recipient's identity, your authority and any required written formalities privately with the Institute. If applicable law requires further documentation, complete a separate signed instrument. The licence takes effect only once the parties have agreed in writing and applicable formalities are satisfied. A maintainer records that verification for the exact revision before merge.
+By posting this statement you intend to sign electronically and confirm your authority to make the grants above. Each contributor accepts individually for the indicated revision. A different head commit requires fresh acceptance. Previous versions and other pull requests are outside this acceptance.
 
-The public record includes the account, comment, time, pull request, commit and version of these terms. A changed revision requires a new acceptance. Editing or deleting a signature comment can invalidate the automated check. It does not by itself undo an effective licence. A prior checkbox, a generic CLA comment or agreement to an earlier version does not accept these terms.
+The comment and a separate receipt are public. The repository retains the statement, numeric GitHub account and comment IDs, time, repository ID, pull request number, commit and a link to the exact terms in its `cla-signatures` branch to document the grant. Do not include personal details or attachments. Editing or deleting the comment can invalidate the automated check. It does not erase the receipt or by itself revoke an effective grant.
+
+The grant takes effect on acceptance to the extent permitted by applicable law. Mandatory rules on identity, capacity and form still apply. If you cannot complete the grant electronically, do not accept. The bot records assent and does not determine legal enforceability.
